@@ -241,7 +241,15 @@ async function run() {
     const links = await p
       .locator("a[href]")
       .evaluateAll((a) => a.map((e) => e.getAttribute("href")));
+    // O modelo virgem e somente leitura é o único link externo de cópia autorizado.
+    // A validação do destino é local: não autentica, cria cópias ou chama o Google.
+    const copyUrl = "https://docs.google.com/spreadsheets/d/1Rr-tylGG1Guq89f7cfgyPWmuEWjxSjEH6BDKvHVWfmM/copy";
+    assert.equal(links.filter((href) => href === copyUrl).length, 2);
+    assert.equal(await p.locator('#modelo a[href="' + copyUrl + '"]').count(), 1);
+    assert.equal(await p.locator('a.primary-entry').getAttribute("href"), "#modelo");
+    assert.equal(await p.getByText("Solicitar orientação de instalação", { exact: true }).count(), 0);
     for (const href of new Set(links)) {
+      if (href === copyUrl) continue;
       if (href.startsWith("mailto:")) {
         assert.match(href, /christian\.henrique@educacao\.mg\.gov\.br/);
         continue;
@@ -296,6 +304,7 @@ async function run() {
     const plain = await noJS.newPage();
     await plain.goto(origin + "/conselho-de-classe-agil/instalar/");
     assert.equal(await plain.locator(".entry").count(), 3);
+    assert.equal(await plain.locator('#modelo a[href="' + copyUrl + '"]').count(), 1);
     await plain.close();
     await noJS.close();
     for (const file of walk(path.join(root, "assets/cca")).filter((p) =>
