@@ -7,3 +7,7 @@ Escopo autorizado: briefing do responsável em 07/12/2026, instalação orientad
 Fonte de referência da plataforma: `03fcd102361c6b066a9397542b472ad02aaccf6a` (v0.32.6); não consumir main automaticamente. Marca consultada: `665efc9fb515cf5b96b253c5638403ef639e6612`, identidade experimental v0.2. Adoção nesta proposta: paleta já pública, hierarquia e padrões visuais; nenhum arquivo do acervo privado redistribuído. Não é homologação da marca.
 
 Um executor. Dados exclusivamente sintéticos. A demo não representa autenticação ou autorização real e não implementa qualquer operação de gravação.
+
+## Decisão complementar de distribuição — 07/12/2026
+
+O responsável solicitou que o modelo esteja disponível diretamente na página de instalação, sem pedido prévio. Publicar exclusivamente o link de cópia do modelo virgem já distribuível, após conferir leitura por link e ausência de dados escolares. Não alterar ACL, modelo, executor ou instalações. Os demais identificadores, links privados, referências operacionais e dados continuam fora do portal. A demonstração continua isolada e somente leitura.
