@@ -1,5 +1,7 @@
 # Direção visual — portal e demonstração
 
+> Histórico da primeira demo (PR #2). A demo reconstruída foi substituída, por pedido do responsável, pela prévia oficial em uma PR independente. A direção da instalação continua preservada. Para implementação e evidências atuais da demo, consultar [DEMO_OFICIAL.md](DEMO_OFICIAL.md). As imagens e os resultados abaixo pertencem à entrega anterior.
+
 ## Fontes e alcance
 
 Base do portal `2ad7b014e26a97c6dac23bf603dcfbb335e68a23`. Produto representado: **v0.32.6**, fonte congelada `03fcd102361c6b066a9397542b472ad02aaccf6a`. A main do produto já avançou; ela não foi usada como fonte automática. Trabalho autorizado pelo briefing de 07/12/2026. Sem publicação ou mudança da marca.

@@ -10,7 +10,7 @@ Site público de apresentação do laboratório de tecnologia e inovação educa
 - `assets/style.css`: estilos locais.
 - `.nojekyll`: configuração do site estático.
 
-Site estático, sem dependências de execução, formulários, autenticação ou armazenamento de dados escolares. As páginas públicas podem ser servidas por um servidor HTTP estático. Não é a aplicação escolar nem seu atualizador.
+Site estático, sem dependências de execução, recebimento de formulários, autenticação ou armazenamento de dados escolares. A demonstração contém a própria interface cliente oficial, com formulários exclusivamente de consulta. As páginas públicas podem ser servidas por um servidor HTTP estático. Não é a instalação escolar nem seu atualizador.
 
 ## Manutenção
 
@@ -24,5 +24,6 @@ O endereço institucional planejado é `https://contrapeloedulab.com.br/`. A ati
 - Demonstração somente leitura: conselho-de-classe-agil/demo/
 - Manutenção e verificação: [docs/MANUTENCAO_DEMO.md](docs/MANUTENCAO_DEMO.md).
 - Direção visual, capturas e limites: [docs/DESIGN.md](docs/DESIGN.md).
+- Prévia oficial, proveniência e manutenção da demonstração: [docs/DEMO_OFICIAL.md](docs/DEMO_OFICIAL.md). Sua incorporação do cliente foi autorizada especificamente; nunca inclui código de servidor ou configurações privadas.
 
 Nenhuma publicação automática destas páginas foi configurada. Merge e publicação aguardam autorização específica.
