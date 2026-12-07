@@ -1,0 +1,7 @@
+{
+  "name": "portal-contrapelo-edulab",
+  "private": true,
+  "type": "module",
+  "scripts": {"test": "node tests/portal.cjs", "serve": "node tools/serve.cjs"},
+  "devDependencies": {"playwright": "1.62.1"}
+}

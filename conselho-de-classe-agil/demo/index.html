@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta
+      name="description"
+      content="Conheça o Conselho de Classe Ágil em uma demonstração navegável, sem login e com dados fictícios."
+    />
+    <title>Demonstração · Conselho de Classe Ágil | Contrapelo EduLab</title>
+    <link rel="stylesheet" href="../../assets/cca/demo.css" />
+    <script type="module" src="../../assets/cca/demo.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#workspace">Pular para o conteúdo</a>
+    <div class="demo-notice">
+      <span class="demo-dot" aria-hidden="true"></span
+      ><strong
+        >Ambiente de demonstração — Dados fictícios. Nenhuma informação pode ser
+        alterada.</strong
+      ><a href="../instalar/">Orientações de instalação</a>
+    </div>
+    <header class="app-top">
+      <div>
+        <p class="school-name">Escola Demonstração · Horizonte</p>
+        <h1>Conselho de Classe Ágil</h1>
+        <p class="version-line"><span class="release">v0.32.6</span></p>
+      </div>
+      <div class="perspective">
+        <label for="role">Perspectiva de demonstração</label
+        ><select id="role">
+          <option value="management">EEB / Gestão</option>
+          <option value="teacher">Professor vinculado</option></select
+        ><span id="identity">Perfil fictício · GESTAO</span>
+      </div>
+    </header>
+    <div class="workspace-bars">
+      <nav aria-label="Etapas do conselho">
+        <button
+          id="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="app-nav"
+        >
+          Menu da demonstração
+        </button>
+        <div id="app-nav" class="app-nav"></div>
+      </nav>
+      <details class="context-disclosure" id="context">
+        <summary id="context-summary">Turma e período</summary>
+        <div class="context">
+          <label>Turma<select id="class-select"></select></label
+          ><label
+            >Conselho<select id="council-select">
+              <option>2026 · 3º trimestre · Pré-conselho</option>
+            </select></label
+          ><label>Notas exibidas<select id="period-select"></select></label>
+          <p class="synthetic-context">
+            Exemplos sintéticos · seleção e filtros não alteram registros.
+          </p>
+        </div>
+      </details>
+    </div>
+    <main id="workspace" tabindex="-1"></main>
+    <p class="sr-only" id="navigation-status" role="status"></p>
+    <footer class="app-footer">
+      <strong>Contrapelo <span>EduLab</span></strong>
+      <p>
+        Tecnologia e inovação para a educação pública. · Da crítica à
+        construção.
+      </p>
+      <p>
+        <a href="../instalar/">Instalar ou atualizar</a> ·
+        <a href="../privacidade/">Política de privacidade</a> ·
+        <a href="../">Sobre a plataforma</a>
+      </p>
+      <p class="small">
+        Representação visual de consulta da v0.32.6. Sem autenticação, gravação
+        ou conexão com escolas.
+      </p>
+    </footer>
+    <dialog id="read-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-heading">
+        <h2 id="dialog-title"></h2>
+        <button id="close-dialog" type="button">Fechar</button>
+      </div>
+      <div id="dialog-content"></div>
+    </dialog>
+    <noscript
+      ><p class="no-script">
+        Ative o JavaScript para navegar pela demonstração.
+        <a href="../instalar/">O guia de instalação funciona sem JavaScript.</a>
+      </p></noscript
+    >
+  </body>
+</html>
