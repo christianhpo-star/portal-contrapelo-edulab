@@ -33,7 +33,7 @@ Sem override, usar o Chromium fornecido pelo Playwright (`npx playwright install
 ## Ao representar outra versão estável
 
 1. Confirmar a publicação estável e fixar seu SHA; não consumir a branch de desenvolvimento nem automatizar este processo por Actions.
-2. Comparar apenas os rótulos, layout, recursos e estados públicos afetados. Não exportar escolas, não copiar `src/api.js`, pacote escolar integral, manifesto, IDs, links de modelo/central ou arquivos de recuperação.
+2. Comparar apenas os rótulos, layout, recursos e estados públicos afetados. Não exportar escolas, não copiar `src/api.js`, pacote escolar integral, manifesto, IDs, links operacionais privados ou arquivos de recuperação. Exceção exclusiva do guia (não da demo): link de cópia do modelo virgem autorizado pelo responsável em 07/12/2026. Não publicar links adicionais nem ampliar ACL.
 3. Atualizar `representedRelease` em `data.js`, os textos de versão no HTML do guia/demo, os testes e a referência documental. Manter fixtures sintéticas e sem setters.
 4. Ajustar somente as telas afetadas. Toda ação de edição deve continuar em consulta ou desabilitada; não criar gravação temporária, upload, formulários, login, integração Google, analytics, cookies ou armazenamento.
 5. Rodar os testes pertinentes, inspecionar as capturas desktop/celular e atualizar as evidências selecionadas. Confirmar `git diff` sem privacidade/CNAME/home/instalações e sem informação privada.
