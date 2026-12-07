@@ -1,5 +1,7 @@
 # Estado
 
+07/12/2026 — PR independente `codex/demo-previa-oficial`, base `67d39e8`: substituição da demo pela própria `Previa.html` do empacotador oficial da v0.32.6, sem reconstruir a interface. Cinco estilos originais intactos, 40 blocos cliente idênticos e um com ajuste pontual para Gestão; transporte removido e substituído por snapshots sintéticos imutáveis. Guardas de consulta/arquivos/armazenamento e CSP sem conexões. Validação dirigida desktop/celular e três perfis, hashes/IDs/gráficos e negativas de alteração. Instalação direta preservada; sem merge/publicação. Procedimento e recibo em [DEMO_OFICIAL.md](DEMO_OFICIAL.md).
+
 07/12/2026 — Trabalho iniciado na branch `codex/portal-instalacao-demo`, base do portal `2ad7b014e26a97c6dac23bf603dcfbb335e68a23`. Duas páginas estáticas em preparação: instalação e demonstração somente leitura da v0.32.6. Sem publicação ou alterações Google. Ver DESIGN e MANUTENCAO_DEMO para fontes, limites e validação.
 
 07/12/2026 — Implementação local concluída e npm test PASS em Edge/Chromium nas cinco larguras. Revisão visual e comparação A/B realizadas, ordem de ações e filtros móveis refinados. Capturas sintéticas selecionadas em docs/evidencias. Demonstração é um recorte visual, não a aplicação integral; tutorial Google ilustrado, sem nova homologação Google. PR em preparação, sem merge/publicação.

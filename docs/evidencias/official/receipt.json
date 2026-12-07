@@ -1,0 +1,22 @@
+{
+  "version": "0.32.6",
+  "source": "03fcd102361c6b066a9397542b472ad02aaccf6a",
+  "originalStyles": 5,
+  "preservedClientBlocks": 41,
+  "originalIdsPreserved": true,
+  "roles": 3,
+  "widths": [
+    1440,
+    390
+  ],
+  "mutationsDenied": 36,
+  "fixturesUnchanged": true,
+  "fileInputsBlocked": true,
+  "readonlyFields": true,
+  "originalCharts": true,
+  "periodNavigation": true,
+  "classNavigation": true,
+  "externalRequests": 0,
+  "writeRequests": 0,
+  "javascriptErrors": []
+}
