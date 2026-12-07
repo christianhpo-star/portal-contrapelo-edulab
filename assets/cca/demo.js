@@ -1,5 +1,10 @@
 import { school, navItems, representedRelease } from "./data.js";
-import { viewRenderers, dialogContent, escape } from "./views.js";
+import {
+  viewRenderers,
+  dialogContent,
+  escape,
+  councilPeriod,
+} from "./views.js";
 import { icon } from "./icons.js";
 
 // Estado restrito à navegação. Não há API, persistência, submit ou mutação de fixtures.
@@ -51,11 +56,13 @@ function render(focus = false) {
   $("context").hidden = state.view === "home";
   $("context-summary").textContent =
     school.classes.find((c) => c.id === state.classId).name +
-    " · " +
+    " · Conselho: " +
+    councilPeriod().label +
+    " · Notas: " +
     school.periods.find((p) => p.id === state.period).label +
     " · Filtros";
   $("navigation-status").textContent =
-    `${navItems.find((n) => n.id === state.view).label} · ${school.classes.find((c) => c.id === state.classId).name} · ${school.periods.find((p) => p.id === state.period).label}`;
+    `${navItems.find((n) => n.id === state.view).label} · ${school.classes.find((c) => c.id === state.classId).name} · Conselho: ${councilPeriod().label} · Notas exibidas: ${school.periods.find((p) => p.id === state.period).label}`;
   if (focus) {
     $("workspace").focus({ preventScroll: true });
     $("workspace").scrollIntoView({ block: "start" });

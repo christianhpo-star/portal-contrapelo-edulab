@@ -64,6 +64,8 @@ function deepFreeze(value) {
 export const school = deepFreeze({
   name: "Escola Demonstração · Horizonte",
   year: 2026,
+  // Conselho único desta demo; o filtro de notas não seleciona outro Conselho.
+  council: { period: "T3" },
   classes: [
     makeClass("T1", "9º EF AF 1", "Manhã", 0),
     makeClass("T2", "1º EM 1", "Tarde", 1),

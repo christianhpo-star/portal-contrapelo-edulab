@@ -1,0 +1,18 @@
+{
+  "scope": "PR #2: tutorial institucional e distinção Conselho/notas",
+  "widths": [
+    1440,
+    390
+  ],
+  "tutorial": true,
+  "councilRemainsT3": true,
+  "notesT2T3": true,
+  "diagnosisAndDatesUnchanged": true,
+  "fixturesUnchanged": true,
+  "readOnlyPreserved": true,
+  "keyboardDialogReturn": true,
+  "externalRequests": 0,
+  "writeRequests": 0,
+  "javascriptErrors": 0,
+  "fullSuiteRepeated": false
+}

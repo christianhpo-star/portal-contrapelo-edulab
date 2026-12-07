@@ -13,8 +13,10 @@ export const escape = (text) =>
 const e = escape;
 export const activeClass = (state) =>
   school.classes.find((c) => c.id === state.classId);
-export const activePeriod = (state) =>
+export const activeNotesPeriod = (state) =>
   school.periods.find((p) => p.id === state.period);
+export const councilPeriod = () =>
+  school.periods.find((p) => p.id === school.council.period);
 const btn = (label, view, symbol) =>
   `<button type="button" data-view="${view}">${icon(symbol)}${label}${icon("arrow")}</button>`;
 const title = (kicker, heading, text) =>
@@ -27,7 +29,7 @@ function metric(label, value, detail) {
   return `<div class="metric"><strong>${value}</strong><span>${label}</span><small>${detail}</small></div>`;
 }
 function summary(c, state) {
-  const p = activePeriod(state),
+  const p = activeNotesPeriod(state),
     below = c.students.filter((s) => s.periods[p.id].grade < p.average).length;
   const absent = c.students.filter(
     (s) => s.periods[p.id].frequency < 75,
@@ -35,8 +37,8 @@ function summary(c, state) {
   return { below, absent, count: c.students.length };
 }
 function studentTable(c, state, filtered = c.students) {
-  const p = activePeriod(state);
-  return `<div class="table-scroll" role="region" aria-label="Exemplo de indicadores por estudante" tabindex="0"><table><caption>Matemática · ${p.label} · referência: ${p.reference} pontos · média: ${String(p.average).replace(".", ",")} pontos. Notas e frequência fictícias.</caption><thead><tr><th scope="col">Estudante fictício</th><th scope="col">Nota / ${p.reference}</th><th scope="col">Frequência</th><th scope="col">Consulta pedagógica</th></tr></thead><tbody>${filtered.map((s) => `<tr><th scope="row">${e(s.name)}</th><td>${s.periods[p.id].grade}</td><td>${s.periods[p.id].frequency}%</td><td>${s.periods[p.id].grade < p.average ? "Apoio em Matemática" : "Acompanhar o percurso"}</td></tr>`).join("") || '<tr><td colspan="4">Nenhum exemplo neste filtro.</td></tr>'}</tbody></table></div>`;
+  const p = activeNotesPeriod(state);
+  return `<div class="table-scroll" role="region" aria-label="Exemplo de indicadores por estudante" tabindex="0"><table><caption>Notas exibidas: Matemática · ${p.label} · referência: ${p.reference} pontos · média: ${String(p.average).replace(".", ",")} pontos. Notas e frequência fictícias.</caption><thead><tr><th scope="col">Estudante fictício</th><th scope="col">Nota / ${p.reference}</th><th scope="col">Frequência</th><th scope="col">Consulta pedagógica</th></tr></thead><tbody>${filtered.map((s) => `<tr><th scope="row">${e(s.name)}</th><td>${s.periods[p.id].grade}</td><td>${s.periods[p.id].frequency}%</td><td>${s.periods[p.id].grade < p.average ? "Apoio em Matemática" : "Acompanhar o percurso"}</td></tr>`).join("") || '<tr><td colspan="4">Nenhum exemplo neste filtro.</td></tr>'}</tbody></table></div>`;
 }
 export function home(state) {
   const teacher = state.role === "teacher";
@@ -119,7 +121,7 @@ export function schoolView(state) {
     `<div class="metrics">${metric("Turmas", 3, "18 estudantes fictícios")}${metric(
       "Abaixo da média em Matemática",
       totals.reduce((n, c) => n + c.below, 0),
-      activePeriod(state).label,
+      activeNotesPeriod(state).label,
     )}${metric(
       "Frequência abaixo de 75%",
       totals.reduce((n, c) => n + c.absent, 0),
@@ -135,7 +137,7 @@ export function schoolView(state) {
   );
 }
 function bars(c, state) {
-  const p = activePeriod(state),
+  const p = activeNotesPeriod(state),
     counts = [
       c.students.filter((s) => s.periods[p.id].grade >= p.average).length,
       summary(c, state).below,
@@ -144,15 +146,15 @@ function bars(c, state) {
 }
 export function classView(state) {
   const c = activeClass(state),
-    p = activePeriod(state),
+    p = activeNotesPeriod(state),
     x = summary(c, state);
   return (
     title(
       "CONSELHO DE CLASSE · CONSULTA",
       `${c.name} · visão da turma`,
-      `${c.shift} · 2026 · ${p.label} · dados fictícios`,
+      `${c.shift} · Conselho: ${school.year} · ${councilPeriod().label} · Notas exibidas: ${p.label} · dados fictícios`,
     ) +
-    `<div class="council-status"><span class="phase">Pré-conselho</span><p>Reunião: 08/12/2026 · Prazo DGT: 07/12/2026</p><div class="action-row"><button type="button" data-dialog="dates">${icon("calendar")}Editar datas <span class="view-tag">visualizar</span></button><button type="button" data-dialog="release">${icon("lock")}Configurar liberação do DGT <span class="view-tag">visualizar</span></button></div></div>
+    `<div class="council-status"><span class="phase">Pré-conselho</span><p>Conselho: ${school.year} · ${councilPeriod().label} · Reunião: 08/12/2026 · Prazo DGT: 07/12/2026</p><div class="action-row"><button type="button" data-dialog="dates">${icon("calendar")}Editar datas <span class="view-tag">visualizar</span></button><button type="button" data-dialog="release">${icon("lock")}Configurar liberação do DGT <span class="view-tag">visualizar</span></button></div></div>
   <div class="metrics">${metric("Estudantes fictícios", x.count, "Turma selecionada")}${metric("Apoio em Matemática", x.below, `${x.below} de ${x.count} exemplos`)}${metric("Relatos docentes", 2, "Autores fictícios distintos")}</div>
   <div class="two-columns"><section class="paper"><h3>${icon("panel")}Indicadores da turma</h3>${bars(c, state)}</section><section class="paper"><h3>${icon("document")}Síntese do Pré-Conselho (DGT)</h3><p><strong>Potencialidades</strong></p><p>${c.dgt.strengths}</p><p><strong>Foco de apoio</strong></p><p>${c.dgt.challenges}</p>${btn("Abrir Pré-Conselho (DGT)", "dgt", "document")}</section></div>
   <section class="paper"><h3>Estudantes e prioridades pedagógicas</h3>${studentTable(c, state)}</section>
@@ -165,15 +167,15 @@ export function dgtView(state) {
     title(
       "PRÉ-CONSELHO · CONFERÊNCIA DOCENTE",
       "Diagnóstico Geral da Turma (DGT)",
-      `${c.name} · Matemática · ${activePeriod(state).label}. Um exemplo de leitura das dimensões do diagnóstico.`,
+      `${c.name} · Matemática · Conselho: ${school.year} · ${councilPeriod().label}. Notas exibidas: ${activeNotesPeriod(state).label}; esse filtro não altera o período do Conselho nem o diagnóstico fictício.`,
     ) +
     `<div class="subnav">${btn("Ir para Painel do Conselho", "class", "panel")}<button type="button" data-dialog="simave">${icon("panel")}Consultar apoio SIMAVE</button></div><section class="paper"><h3>${icon("document")}DGT · Diagnóstico Geral da Turma</h3><p class="small">Exemplo de diagnóstico individual do componente. A seleção de perspectiva não autentica uma conta.</p><p class="period-note">Reunião: 08/12/2026 · Prazo DGT: 07/12/2026</p>${readOnly}
-  <div class="dgt-grid"><section><h4>01 · Aproveitamento e frequência</h4><p>Conferência do recorte do Conselho, sem interpretar ausência de lançamento como nota zero.</p>${studentTable(c, state)}</section><section><h4>02 · Potencialidades da turma</h4><label>Registro docente fictício<textarea readonly rows="4">${c.dgt.strengths}</textarea></label></section><section><h4>03 · Dificuldades mais recorrentes</h4><label>Registro docente fictício<textarea readonly rows="4">${c.dgt.challenges}</textarea></label></section><section><h4>04 · Estratégias e intervenções</h4><label>Registro docente fictício<textarea readonly rows="4">${c.dgt.strategies}</textarea></label></section></div><button type="button" disabled>Salvar DGT · somente na instalação escolar</button></section>`
+  <div class="dgt-grid"><section><h4>01 · Aproveitamento e frequência</h4><p>Consulta das notas do período selecionado, sem interpretar ausência de lançamento como nota zero. O Conselho e o diagnóstico permanecem no 3º trimestre.</p>${studentTable(c, state)}</section><section><h4>02 · Potencialidades da turma</h4><label>Registro docente fictício<textarea readonly rows="4">${c.dgt.strengths}</textarea></label></section><section><h4>03 · Dificuldades mais recorrentes</h4><label>Registro docente fictício<textarea readonly rows="4">${c.dgt.challenges}</textarea></label></section><section><h4>04 · Estratégias e intervenções</h4><label>Registro docente fictício<textarea readonly rows="4">${c.dgt.strategies}</textarea></label></section></div><button type="button" disabled>Salvar DGT · somente na instalação escolar</button></section>`
   );
 }
 export function followupView(state) {
   const c = activeClass(state),
-    p = activePeriod(state),
+    p = activeNotesPeriod(state),
     students = c.students.filter(
       (s) => !state.supportOnly || s.periods[p.id].grade < p.average,
     );
@@ -224,7 +226,7 @@ export function dialogContent(kind, state) {
   if (kind === "release")
     return {
       title: "Liberação do DGT · prévia de consulta",
-      html: `<p>Na instalação, EEB/Gestão confere modalidade, ano e período do ciclo e escolhe explicitamente as turmas para liberação.</p>${readOnly}<dl class="detail-list"><div><dt>Ano do exemplo</dt><dd>2026</dd></div><div><dt>Período</dt><dd>3º trimestre</dd></div><div><dt>Turma</dt><dd>${activeClass(state).name}</dd></div></dl><button type="button" disabled>Confirmar liberação · somente na instalação escolar</button>`,
+      html: `<p>Na instalação, EEB/Gestão confere modalidade, ano e período do ciclo e escolhe explicitamente as turmas para liberação.</p>${readOnly}<dl class="detail-list"><div><dt>Ano do exemplo</dt><dd>2026</dd></div><div><dt>Período do Conselho</dt><dd>${councilPeriod().label}</dd></div><div><dt>Turma</dt><dd>${activeClass(state).name}</dd></div></dl><button type="button" disabled>Confirmar liberação · somente na instalação escolar</button>`,
     };
   if (kind === "simave")
     return {
@@ -233,6 +235,6 @@ export function dialogContent(kind, state) {
     };
   return {
     title: "Estrutura da ata · exemplo fictício",
-    html: `<div class="ata"><p class="eyebrow">CONSELHO DE CLASSE · DOCUMENTO DEMONSTRATIVO</p><h3>Escola Demonstração · Horizonte</h3><p><strong>Identificação:</strong> ${activeClass(state).name} · ano 2026 · 3º trimestre</p><h4>1. Participantes e contexto</h4><p>Equipe fictícia de EEB/Gestão e docentes. Esta é uma representação da estrutura documental.</p><h4>2. Síntese das evidências</h4><p>Indicadores, diagnósticos docentes e necessidades de apoio conferidos coletivamente.</p><h4>3. Deliberações e encaminhamentos</h4><p>Descrição das decisões colegiadas, justificativas, responsáveis e prazos de acompanhamento.</p><h4>4. Registro e conferência</h4><p>Na escola, a ata depende dos registros efetivamente salvos e da conferência da equipe. Este exemplo não é uma ata válida.</p></div>${readOnly}<button type="button" disabled>Emitir ata · somente na instalação escolar</button>`,
+    html: `<div class="ata"><p class="eyebrow">CONSELHO DE CLASSE · DOCUMENTO DEMONSTRATIVO</p><h3>Escola Demonstração · Horizonte</h3><p><strong>Identificação:</strong> ${activeClass(state).name} · ano ${school.year} · Período do Conselho: ${councilPeriod().label}</p><h4>1. Participantes e contexto</h4><p>Equipe fictícia de EEB/Gestão e docentes. Esta é uma representação da estrutura documental.</p><h4>2. Síntese das evidências</h4><p>Indicadores, diagnósticos docentes e necessidades de apoio conferidos coletivamente.</p><h4>3. Deliberações e encaminhamentos</h4><p>Descrição das decisões colegiadas, justificativas, responsáveis e prazos de acompanhamento.</p><h4>4. Registro e conferência</h4><p>Na escola, a ata depende dos registros efetivamente salvos e da conferência da equipe. Este exemplo não é uma ata válida.</p></div>${readOnly}<button type="button" disabled>Emitir ata · somente na instalação escolar</button>`,
   };
 }

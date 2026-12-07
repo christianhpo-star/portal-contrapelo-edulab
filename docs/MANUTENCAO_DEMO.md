@@ -44,3 +44,11 @@ Sem override, usar o Chromium fornecido pelo Playwright (`npx playwright install
 `npm test` PASS com Edge/Chromium: sete destinos em 320/390/768/1024/1440, troca Gestão/Professor, turma/período, filtro de turno e acompanhamento, filtros móveis com seleção preservada, fixtures imutáveis, textarea não editável, ausência de input de arquivo/operações habilitadas de gravação, nenhum request externo ou método de escrita, nenhum armazenamento, links locais/suporte/privacidade, diálogo/Escape/retorno de foco, skip link e guia sem JS. Sem overflow da página e sem erro JavaScript. Tabelas estreitas têm rolagem própria identificada.
 
 Política preservada: SHA-256 `252eb9cedca1869520f08013e1690a0dff734aa4815e1b3303891e3f63fd3297`. Homepage, CSS original, CNAME e privacidade sem diff. Não houve teste em Google, publicação, merge, autenticação ou alteração de escola/modelo/executor.
+
+## Revisão focal da PR #2 — 07/12/2026
+
+Após a revisão 7490260073, executar `npm run test:review` para verificar somente o tutorial institucional e a separação Conselho/notas. Esse comando não executa `npm test` nem regenera as capturas da bateria anterior.
+
+Conselho demonstrativo fixado por `school.council.period` (T3); `activeNotesPeriod` refere-se apenas ao filtro de notas. O diagnóstico e a ata pertencem ao Conselho fixo. Rótulos de contexto, legenda da tabela e anúncio acessível explicitam os dois períodos. Ao manter novas versões, não usar o período das notas para nomear o Conselho/DGT.
+
+Resultado focal PASS em Edge/Chromium 1440/390: modo RESTRITO e combinação de implantação presentes no tutorial, regra de interrupção quando a opção institucional não estiver disponível/autorizada, notas T2/T3 com Conselho T3, valores das notas alternados sem mudança do diagnóstico/datas/fixtures, liberação e ata ainda T3, consulta e retorno de foco preservados, sem overflow, erros JS, pedidos externos ou escrita. Perspectivas Gestão e Professor verificadas no contexto afetado. Capturas do DGT em T2 e passos 3/4 produzidas; capturas desktop/celular inspecionadas. [Recibo focal](evidencias/review-receipt.json). Nenhuma homologação Google repetida; demais evidências continuam históricas da entrega inicial.
