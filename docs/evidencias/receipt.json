@@ -1,0 +1,21 @@
+{
+  "widths": [
+    320,
+    390,
+    768,
+    1024,
+    1440
+  ],
+  "views": 7,
+  "fixtureImmutability": true,
+  "noMutatingUI": true,
+  "noExternalRequests": true,
+  "noWriteRequests": true,
+  "noStorage": true,
+  "links": true,
+  "keyboardDialogReturn": true,
+  "noPageOverflow": true,
+  "javascriptErrors": 0,
+  "sourceVersion": "0.32.6",
+  "privacySha256": "252eb9cedca1869520f08013e1690a0dff734aa4815e1b3303891e3f63fd3297"
+}

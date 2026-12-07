@@ -1,0 +1,7 @@
+# Estado
+
+07/12/2026 — Trabalho iniciado na branch `codex/portal-instalacao-demo`, base do portal `2ad7b014e26a97c6dac23bf603dcfbb335e68a23`. Duas páginas estáticas em preparação: instalação e demonstração somente leitura da v0.32.6. Sem publicação ou alterações Google. Ver DESIGN e MANUTENCAO_DEMO para fontes, limites e validação.
+
+07/12/2026 — Implementação local concluída e npm test PASS em Edge/Chromium nas cinco larguras. Revisão visual e comparação A/B realizadas, ordem de ações e filtros móveis refinados. Capturas sintéticas selecionadas em docs/evidencias. Demonstração é um recorte visual, não a aplicação integral; tutorial Google ilustrado, sem nova homologação Google. PR em preparação, sem merge/publicação.
+
+07/12/2026 — Revisão da PR #2 (comentário 7490260073) atendida: primeiro acesso com modo RESTRITO e implantação institucional “Executar como: Eu” / domínio educacao.mg.gov.br, condicionada à disponibilidade/autorização da rede, com interrupção e suporte quando indisponível. Demo separa Conselho fixo T3 de notas T2/T3 no DGT, painel, tabela, contexto móvel e anúncio acessível. `npm run test:review` PASS somente nos fluxos afetados, Edge/Chromium 1440/390; diagnóstico, datas, fixtures e consulta preservados, sem chamadas externas ou escrita. Capturas em `docs/evidencias/review-*`, inspecionadas. Bateria completa não repetida; recibo anterior permanece histórico. Pronta para revisão final, sem merge/publicação.

@@ -17,3 +17,12 @@ Site estático, sem dependências de execução, formulários, autenticação ou
 Publicar somente conteúdo destinado ao público. Não incluir segredos, credenciais, tokens, configurações de instalações, dados escolares, arquivos de recuperação, código interno ou ativos privados. Revisar alterações e links antes de publicar. Políticas de privacidade e contatos devem preservar as decisões autorizadas. Não há licença aberta concedida por este README.
 
 O endereço institucional planejado é `https://contrapeloedulab.com.br/`. A ativação do domínio e da hospedagem é uma etapa separada.
+
+## Instalação e demonstração (proposta em revisão)
+
+- Guia: conselho-de-classe-agil/instalar/
+- Demonstração somente leitura: conselho-de-classe-agil/demo/
+- Manutenção e verificação: [docs/MANUTENCAO_DEMO.md](docs/MANUTENCAO_DEMO.md).
+- Direção visual, capturas e limites: [docs/DESIGN.md](docs/DESIGN.md).
+
+Nenhuma publicação automática destas páginas foi configurada. Merge e publicação aguardam autorização específica.
