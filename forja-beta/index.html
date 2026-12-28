@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>FORJA LAB · Beta Fechado (v17)</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f1eb;
+      --card: #ffffff;
+      --surface: #f1ebe3;
+      --text: #1c1917;
+      --muted: #5c534a;
+      --border: rgba(28, 25, 23, 0.1);
+      --accent: #b91c1c;
+      --accent-hover: #991b1b;
+      --accent-soft: rgba(185, 28, 28, 0.1);
+      --hero-glow: radial-gradient(circle at 75% 40%, rgba(185, 28, 28, 0.16), transparent 62%),
+                   radial-gradient(circle at 18% 12%, rgba(185, 28, 28, 0.08), transparent 55%);
+      --shadow: 0 12px 32px rgba(28, 25, 23, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #101012;
+        --card: #1a1a1d;
+        --surface: #252529;
+        --text: #f5f2ee;
+        --muted: #aca59e;
+        --border: rgba(255, 255, 255, 0.09);
+        --accent: #dc2626;
+        --accent-hover: #b91c1c;
+        --accent-soft: rgba(220, 38, 38, 0.18);
+        --hero-glow: radial-gradient(circle at 75% 40%, rgba(220, 38, 38, 0.28), transparent 62%),
+                     radial-gradient(circle at 18% 12%, rgba(220, 38, 38, 0.14), transparent 55%);
+        --shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px 16px 48px;
+    }
+    main {
+      max-width: 600px;
+      margin: 0 auto;
+      display: grid;
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--hero-glow), var(--card);
+      padding-bottom: 0;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+    .brand-mark {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: end;
+      gap: 12px;
+    }
+    .hero-copy {
+      padding-bottom: 22px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+    .hero-copy p {
+      margin: 0 0 16px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .heroes-stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      min-height: 190px;
+    }
+    .heroes-stage img {
+      display: block;
+      width: 58%;
+      max-width: 145px;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.22));
+    }
+    .heroes-stage img:first-child {
+      margin-right: -18%;
+      z-index: 2;
+    }
+    .heroes-stage img:last-child {
+      z-index: 1;
+      opacity: 0.96;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      min-height: 50px;
+      border: 0;
+      border-radius: 14px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn:active { transform: scale(0.99); }
+    .btn svg { width: 19px; height: 19px; flex-shrink: 0; }
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .meta div {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .meta span {
+      display: block;
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .meta strong {
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .hash-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin-top: 12px;
+    }
+    .hash-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+    .hash-box code {
+      font-size: 11px;
+      word-break: break-all;
+      flex: 1;
+      color: var(--text);
+    }
+    .copy-btn {
+      flex-shrink: 0;
+      min-height: 34px;
+      padding: 0 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 17px;
+      letter-spacing: -0.01em;
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .feature {
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 14px 12px;
+    }
+    .icon-chip {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      margin-bottom: 10px;
+    }
+    .icon-chip svg { width: 18px; height: 18px; }
+    .feature strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 3px;
+    }
+    .feature span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .steps {
+      display: grid;
+      gap: 12px;
+    }
+    .step {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .step p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .step small {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .feedback-card {
+      display: grid;
+      grid-template-columns: 1fr 112px;
+      gap: 14px;
+      align-items: center;
+    }
+    .feedback-card img {
+      width: 112px;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.2));
+    }
+    .checklist {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 7px;
+      font-size: 13px;
+    }
+    .checklist li {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .check-dot {
+      color: var(--accent);
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .note {
+      margin: 10px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding-top: 4px;
+    }
+    @media (max-width: 520px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .heroes-stage { order: -1; min-height: 175px; margin-bottom: 4px; }
+      .heroes-stage img { width: 46%; max-width: 150px; }
+      .hero-copy { text-align: center; padding-bottom: 18px; }
+      .hero-copy p { max-width: 34ch; margin-left: auto; margin-right: auto; }
+      .meta { grid-template-columns: repeat(2, 1fr); }
+      .features { grid-template-columns: 1fr; }
+      .feedback-card { grid-template-columns: 1fr; }
+      .feedback-card img { margin: 0 auto; width: 104px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="card hero-card">
+      <div class="hero-top">
+        <span class="badge">Beta Fechado · Android</span>
+        <span class="brand-mark">CONTRAPELO EDULAB</span>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1>FORJA LAB</h1>
+          <p>Versão de testes para amigos. Treino, Muay Thai, alimentação e evolução em um só app — feito para funcionar rápido até offline.</p>
+          <!-- Substitua pelo link compartilhado do Google Drive -->
+          <a class="btn" href="https://drive.google.com/file/d/1psdbjUBqDt5GXgjWWJBLgVSwmAWHtpQP/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12" />
+              <path d="m7 10 5 5 5-5" />
+              <path d="M5 20h14" />
+            </svg>
+            Baixar APK (v17)
+          </a>
+        </div>
+
+        <div class="heroes-stage" aria-hidden="true">
+          <img src="./assets/forja-hero-boas-vindas-m.webp" alt="" />
+          <img src="./assets/forja-hero-boas-vindas-f.webp" alt="" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="meta">
+        <div><span>Versão</span><strong>1.0.31 · v17</strong></div>
+        <div><span>Tamanho</span><strong>8,6 MB</strong></div>
+        <div><span>Data</span><strong>28/12/2026</strong></div>
+        <div><span>Sistema</span><strong>Android 7+</strong></div>
+      </div>
+
+      <div class="features">
+        <div class="feature">
+          <div class="icon-chip" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6.5 6.5h11" /><path d="M6.5 17.5h11" /><path d="M4 9.5v5" /><path d="M20 9.5v5" /><path d="M9.5 6.5v11" /><path d="M14.5 6.5v11" />
+            </svg>
+          </div>
+          <strong>Treinos guiados</strong>
+          <span>Fichas personalizadas, cargas, timer e artes de início e final.</span>
+        </div>
+        <div class="feature">
+          <div class="icon-chip" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </div>
+          <strong>Recuperação</strong>
+          <span>Check-in de energia, carga interna e acompanhamento individual.</span>
+        </div>
+        <div class="feature">
+          <div class="icon-chip" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 3v18h18" /><path d="m7 14 4-4 4 3 5-6" />
+            </svg>
+          </div>
+          <strong>Evolução real</strong>
+          <span>Medidas, composição corporal, metas e comparativo visual.</span>
+        </div>
+      </div>
+
+      <div class="hash-box">
+        <span class="hash-label">SHA-256</span>
+        <code id="sha256">999d50691e37013ed44cb210adaab5d9c803ce662546c38db30601028e9ea73d</code>
+        <button class="copy-btn" type="button" id="copy-hash">Copiar</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Como instalar no Android</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <p>Baixe o APK no Google Drive<small>Arquivo: <code>FORJA-LAB-1.0.31-v17.apk</code> (8,6 MB).</small></p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <p>Autorize a instalação<small>Se o Android perguntar, ative <strong>Permitir instalação de fontes desconhecidas</strong> para o navegador ou gerenciador de arquivos.</small></p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <p>Instale e faça o Primeiro Acesso<small>Escolha seu Hero, informe seu objetivo e os equipamentos disponíveis.</small></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card feedback-card">
+      <div>
+        <h2>O que vale testar</h2>
+        <ul class="checklist">
+          <li><span class="check-dot">•</span><span>Cadastro, escolha do Hero e ficha personalizada.</span></li>
+          <li><span class="check-dot">•</span><span>Registro de cargas, teclado e novas artes de execução.</span></li>
+          <li><span class="check-dot">•</span><span>Alimentação, metas e comparativos nos dois temas.</span></li>
+        </ul>
+        <p class="note">Achou algum problema? Me mande o <strong>modelo do celular</strong>, <strong>tema</strong>, <strong>print</strong> e o que fez antes do erro (sem senhas nem dados sensíveis).</p>
+      </div>
+      <img src="./assets/forja-hero-celebracao-m.webp" alt="Hero FORJA LAB" />
+    </section>
+
+    <footer>Contrapelo EduLab · FORJA LAB Beta · br.com.forja.app</footer>
+  </main>
+
+  <script>
+    document.getElementById('copy-hash').addEventListener('click', function () {
+      var text = document.getElementById('sha256').textContent;
+      var btn = this;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          btn.textContent = 'Copiado!';
+          setTimeout(function () { btn.textContent = 'Copiar'; }, 1800);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
