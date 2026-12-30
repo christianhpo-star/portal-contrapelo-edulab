@@ -3,9 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node tests/portal.cjs",
+    "test": "node tests/official-demo.cjs",
     "serve": "node tools/serve.cjs",
-    "test:review": "node tests/review.cjs"
+    "test:demo": "node tests/official-demo.cjs",
+    "build:demo": "node tools/build-official-demo.cjs"
   },
   "devDependencies": {
     "playwright": "1.62.1"

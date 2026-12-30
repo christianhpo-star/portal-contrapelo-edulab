@@ -1,0 +1,45 @@
+/* Apenas o aviso permanente e o estado de consulta; layout oficial preservado. */
+#public-demo-notice {
+  position: sticky;
+  top: 0;
+  z-index: 2147483646;
+  padding: 10px 18px;
+  background: #edf1ed;
+  color: #264b3c;
+  border-bottom: 1px solid #9db2a5;
+  font:
+    12px/1.5 "Segoe UI",
+    Arial,
+    sans-serif;
+  display: flex;
+  gap: 8px 24px;
+  flex-wrap: wrap;
+}
+#public-demo-feedback {
+  margin-left: auto;
+}
+[data-demo-locked] {
+  cursor: not-allowed;
+}
+#sticky-workspace-bars {
+  top: var(--demo-notice-height, 38px);
+}
+.public-demo-dialog-note {
+  font:
+    11px/1.5 "Segoe UI",
+    Arial,
+    sans-serif;
+  color: #264b3c;
+  border-bottom: 1px solid #9db2a5;
+  padding-bottom: 8px;
+  margin: 0 0 12px;
+}
+@media (max-width: 600px) {
+  #public-demo-notice {
+    padding: 8px 12px;
+    font-size: 11px;
+  }
+  #public-demo-feedback {
+    margin-left: 0;
+  }
+}

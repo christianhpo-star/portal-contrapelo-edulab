@@ -1,5 +1,7 @@
 # Manutenção da demonstração e do guia
 
+> **Demonstração atual em preparação:** a própria prévia oficial substitui a reconstrução descrita abaixo. Use [DEMO_OFICIAL.md](DEMO_OFICIAL.md), `npm run build:demo` e `npm run test:demo`. Os antigos testes `portal.cjs` e `review.cjs` e os módulos da demo reconstruída foram retirados; os recibos abaixo continuam como histórico das PRs #2/#3. O guia e a instalação direta permanecem intactos.
+
 ## Revisar localmente
 
 Requer Node e, somente para testes, `npm ci` e um navegador Playwright instalado. O site publicado continua sem dependências de execução.
